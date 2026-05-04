@@ -1,0 +1,139 @@
+
+<nav aria-label="breadcrumb" class="nav-ui">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item active">Categorías</li>
+    <li class="breadcrumb-item active" aria-current="page">Listado</li>
+  </ol>
+</nav>
+<h2 class="title-ui">Listado de categorías</h2>
+<form (ngSubmit)="ngSubmit()">
+  <div class="row">
+    <div class="col-sm-9">
+      <div class="row g-3 align-items-center">
+        <div class="col-auto">
+          <label for="nombre" class="col-form-label">Nombre</label>
+        </div>
+        <div class="col-auto">
+          <input
+            type="text"
+            [(ngModel)]="nombre"
+            name="nombre"
+            id="nombre"
+            class="form-control"
+            aria-describedby="nombreAyuda"
+          />
+        </div>
+        <div class="col-auto">
+          <span id="nombreAyuda" class="form-text"> Ingrese el nombre de la categoría a buscar. </span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-3 align-items-right">
+      <button type="submit" class="btn btn-primary me-2">
+        <i class="bi bi-binoculars"></i>Buscar
+      </button>
+      <button type="button" class="btn btn-secondary me-2" (click)="limpiar()">
+        <i class="bi bi-eraser"></i>Limpiar
+      </button>
+      <button type="button" class="btn btn-success me-2" (click)="nuevo()">
+        <i class="bi bi-file-plus"></i>Nuevo
+      </button>
+    </div>
+  </div>
+</form>
+<div class="row">
+  <div class="col-sm-12">
+    @if (categorias.length > 0) {
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Id</th>
+            <th>Nombre Corto</th>
+            <th>Nombre Largo</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (categoria of categoriasItems; track categoria.id) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ categoria.id }}</td>
+              <td>{{ categoria.nombreCorto | uppercase}}</td>
+              <td>{{ categoria.nombreLargo | uppercase }}</td>
+              <td class="text-center">
+                <button
+                  type="button"
+                  class="btn btn-success me-2"
+                  (click)="modificar(categoria)"
+                  title="Permite modificar el categoria actual"
+                >
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-warning me-2"
+                  (click)="eliminar(categoria)"
+                  title="Permite eliminar el categoria actual"
+                >
+                  <i class="bi bi-trash3"></i>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="openModal(template, categoria)"
+                  title="Permite visualizar el categoria actual"
+                >
+                  <i class="bi bi-binoculars"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          Total :
+
+          {{
+            categorias.length
+          }}
+        </tfoot>
+      </table>
+    } @else {
+      <span>No exiten resultados de la búsqueda</span>
+    }
+  </div>
+</div>
+  <div class="col-xs-12 col-12">
+    <!-- <pagination [totalItems]="productos.length" (pageChanged)="pageChanged($event)"></pagination> -->
+     <pagination
+        [totalItems]="categorias.length"
+        (pageChanged)="pageChanged($event)"
+        [itemsPerPage]="itemsPerPage"
+      ></pagination>
+  </div>
+
+<ng-template #template>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Visualizacion de producto</h4>
+    <button
+      type="button"
+      class="btn-close close pull-right"
+      aria-label="Close"
+      (click)="modalRef?.hide()"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="card" style="width: 18rem">
+      <div class="card-body">
+        <h5 class="card-title"><b>Nombre:</b> {{ categoriaSelect?.nombreCorto }}</h5>
+        <p class="card-text">
+          <b>Nombre Largo:</b>{{ categoriaSelect?.nombreLargo }} <br />
+        </p>
+        <a href="#" class="btn btn-primary">Cerrar</a>
+      </div>
+    </div>
+  </div>
+</ng-template>

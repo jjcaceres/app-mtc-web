@@ -1,0 +1,93 @@
+<nav aria-label="breadcrumb" class="nav-ui">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item active">Categorías</li>
+    <li class="breadcrumb-item active" aria-current="page">Registro</li>
+  </ol>
+</nav>
+
+<h2 class="title-ui">Registro de categorías</h2>
+<form [formGroup]="frmCategoria" (ngSubmit)="ngSubmit()">
+  <div class="row">
+    <div class="col-sm-10">
+      <div class="form-group">
+        <label for="nombre">Nombre Corto</label>
+        <input
+          type="text"
+          formControlName="nombreCorto"
+          class="form-control"
+          id="nombre"
+          [ngClass]="{
+            'is-invalid': fp['nombreCorto'].invalid && (fp['nombreCorto'].touched || submitted),
+          }"
+        />
+        @if (fp['nombreCorto'].hasError('required')) {
+          <div class="invalid-feedback">El nombre corto de la categoría es requerida.</div>
+        }
+        @if (fp['nombreCorto'].hasError('minlength')) {
+          <div class="invalid-feedback">
+            nombre corto de la categoría debe tener como mínimo
+            {{ fp['nombreCorto'].errors?.['minlength']?.requiredLength }}
+            caracteres.
+          </div>
+        }
+        @if (fp['nombreCorto'].hasError('maxlength')) {
+          <div class="invalid-feedback">
+            El nombre corto de la categoría debe tener como máximo
+            {{ fp['nombreCorto'].errors?.['maxlength']?.requiredLength }}
+            caracteres.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-10">
+      <div class="form-group">
+        <label for="nombre">Nombre Largo</label>
+        <input
+          type="text"
+          formControlName="nombreLargo"
+          class="form-control"
+          id="nombre"
+          [ngClass]="{
+            'is-invalid': fp['nombreLargo'].invalid && (fp['nombreLargo'].touched || submitted),
+          }"
+        />
+        @if (fp['nombreLargo'].hasError('required')) {
+          <div class="invalid-feedback">El nombre largo de la categoría es requerida.</div>
+        }
+        @if (fp['nombreLargo'].hasError('minlength')) {
+          <div class="invalid-feedback">
+            nombre largo de la categoría debe tener como mínimo
+            {{ fp['nombreLargo'].errors?.['minlength']?.requiredLength }}
+            caracteres.
+          </div>
+        }
+        @if (fp['nombreLargo'].hasError('maxlength')) {
+          <div class="invalid-feedback">
+            El nombre largo de la categoría debe tener como máximo
+            {{ fp['nombreLargo'].errors?.['maxlength']?.requiredLength }}
+            caracteres.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-3 mt-4">
+      <button type="submit" class="btn btn-primary me-2" title="Grabar producto">
+        <i class="bi bi-save"></i> Grabar
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary me-2"
+        (click)="cancelar()"
+        title="Regresar al listado de productos"
+      >
+        <i class="bi bi-x-circle"></i> Cancelar
+      </button>
+    </div>
+  </div>
+</form>
