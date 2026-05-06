@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { FeaturesComponent } from './features.component';
-import { DashboardComponent } from './dashboard/dashboard.component';
 
 export const FEATURES_ROUTES: Routes = [
   {
@@ -8,36 +7,54 @@ export const FEATURES_ROUTES: Routes = [
     component: FeaturesComponent,
     children: [
       {
-        path: 'categorias/listado',
+        path: 'dashboard',
         loadComponent: () =>
-          import('../features/categorias/components/categoria-listado/categoria-listado.component').then(
-            (m) => m.CategoriaListadoComponent,
+          import('./dashboard/dashboard.component').then((m) => m.DashboardComponent),
+      },
+
+      {
+        path: 'escuelas/listado',
+        loadComponent: () =>
+          import('./escuelas/components/escuela-listado/escuela-listado.component').then(
+            (m) => m.EscuelaListadoComponent,
           ),
       },
       {
-        path: 'categorias/registro',
+        path: 'escuelas/registro',
         loadComponent: () =>
-          import('../features/categorias/components/categoria-registro/categoria-registro.component').then(
-            (m) => m.CategoriaRegistroComponent,
+          import('./escuelas/components/escuela-registro/escuela-registro.component').then(
+            (m) => m.EscuelaRegistroComponent,
           ),
       },
       {
-        path: 'categorias/registro/:id',
+        path: 'escuelas/registro/:id',
         loadComponent: () =>
-          import('../features/categorias/components/categoria-registro/categoria-registro.component').then(
-            (m) => m.CategoriaRegistroComponent,
+          import('./escuelas/components/escuela-registro/escuela-registro.component').then(
+            (m) => m.EscuelaRegistroComponent,
           ),
       },
 
       {
-        path: 'profile',
+        path: 'centros-medicos/listado',
         loadComponent: () =>
-          import('../features/usuarios/components/profile/profile.component').then(
-            (m) => m.ProfileComponent,
-          )
+          import('./centros-medicos/components/centro-medico-listado/centro-medico-listado.component').then(
+            (m) => m.CentroMedicoListadoComponent,
+          ),
       },
-
-      { path: 'dashboard', component: DashboardComponent },
+      {
+        path: 'centros-medicos/registro',
+        loadComponent: () =>
+          import('./centros-medicos/components/centro-medico-registro/centro-medico-registro.component').then(
+            (m) => m.CentroMedicoRegistroComponent,
+          ),
+      },
+      {
+        path: 'centros-medicos/registro/:id',
+        loadComponent: () =>
+          import('./centros-medicos/components/centro-medico-registro/centro-medico-registro.component').then(
+            (m) => m.CentroMedicoRegistroComponent,
+          ),
+      },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],

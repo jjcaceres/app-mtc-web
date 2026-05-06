@@ -1,19 +1,16 @@
-import { Inject, inject, Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Token } from '../model/token';
-import { Login } from '../model/login';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  private http = inject(HttpClient);
+  private url = `${environment.API_BASE}/v1/auth/validar`;
 
-  url = `${environment.API_SEG}/api/v1/auth/login`;
-  public httpClient = inject(HttpClient);
-
-  login(login:Login): Observable<Token> {
-    return this.httpClient.post<Token>(this.url,login);
+  validar(username: string, password: string): Observable<void> {
+    return this.http.post<void>(this.url, { username, password });
   }
 }

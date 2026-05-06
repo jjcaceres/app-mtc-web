@@ -11,7 +11,11 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+          "type": "component"
+        },
+        "@schematics/angular:service": {
+          "type": "service"
         }
       },
       "root": "",
@@ -69,10 +73,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "app-fe-inventario-v2:build:production"
+              "buildTarget": "app-mtc-web:build:production"
             },
             "development": {
-              "buildTarget": "app-fe-inventario-v2:build:development"
+              "buildTarget": "app-mtc-web:build:development"
             }
           },
           "defaultConfiguration": "development"

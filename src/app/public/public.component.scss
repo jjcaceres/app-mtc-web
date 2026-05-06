@@ -1,0 +1,17 @@
+.navbar-mtc {
+  background-color: #c0392b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  .nav-link:hover {
+    color: #f5c6c6 !important;
+  }
+
+  .active-link {
+    font-weight: 600;
+    border-bottom: 2px solid #fff;
+  }
+}
+
+.footer-mtc {
+  background-color: #922b21;
+}

@@ -1,0 +1,105 @@
+<div class="container-fluid">
+  <h4 class="mb-3 border-bottom border-danger pb-2">
+    <i class="bi bi-hospital me-2 text-danger"></i>Lista de Centros Médicos
+  </h4>
+
+  <!-- Filtros ubigeo -->
+  <div class="card border-danger mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Departamento</label>
+          <select class="form-select" [(ngModel)]="depCodSel" (change)="onDepartamentoChange()">
+            <option value="">-- Todos --</option>
+            @for (dep of departamentos; track dep.depCod) {
+            <option [value]="dep.depCod">{{ dep.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Provincia</label>
+          <select class="form-select" [(ngModel)]="provCodSel" (change)="onProvinciaChange()" [disabled]="!depCodSel">
+            <option value="">-- Seleccione provincia --</option>
+            @for (prov of provincias; track prov.provCod) {
+            <option [value]="prov.provCod">{{ prov.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Distrito</label>
+          <select class="form-select" [(ngModel)]="distCodSel" [disabled]="!provCodSel">
+            <option value="">-- Seleccione distrito --</option>
+            @for (dist of distritos; track dist.distCod) {
+            <option [value]="dist.distCod">{{ dist.nombre }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-danger me-2" (click)="buscar(0)">
+          <i class="bi bi-search me-1"></i>Buscar
+        </button>
+        <button class="btn btn-outline-secondary" (click)="limpiar()">
+          <i class="bi bi-x-circle me-1"></i>Limpiar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  @if (buscado) {
+  @if (resultado.content.length > 0) {
+  <p class="text-muted small">Total: <strong>{{ resultado.totalElements }}</strong> registros encontrados</p>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-sm table-mtc">
+      <thead class="table-danger">
+        <tr>
+          <th>#</th>
+          <th>N° Centro</th>
+          <th>Nombre del Establecimiento</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+          <th>Departamento</th>
+          <th>Provincia</th>
+          <th>Distrito</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of resultado.content; track item.id) {
+        <tr>
+          <td>{{ resultado.pageNumber * resultado.pageSize + $index + 1 }}</td>
+          <td>{{ item.numCentro }}</td>
+          <td>{{ item.nomCentro }}</td>
+          <td>{{ item.direccion }}</td>
+          <td>{{ item.telefono }}</td>
+          <td>{{ item.depNombre }}</td>
+          <td>{{ item.provNombre }}</td>
+          <td>{{ item.distNombre }}</td>
+          <td>
+            <span class="badge" [class.bg-success]="item.estDescripcion === 'ACTIVO'"
+              [class.bg-secondary]="item.estDescripcion !== 'ACTIVO'">
+              {{ item.estDescripcion }}
+            </span>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <pagination [totalItems]="resultado.totalElements" [itemsPerPage]="size" (pageChanged)="pageChanged($event)"
+    [boundaryLinks]="true" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;">
+  </pagination>
+  } @else {
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+    No se encontraron resultados para los filtros seleccionados.
+  </div>
+  }
+  } @else {
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-search fs-2 d-block mb-2"></i>
+    Seleccione un filtro y presione <strong>Buscar</strong>.
+  </div>
+  }
+</div>

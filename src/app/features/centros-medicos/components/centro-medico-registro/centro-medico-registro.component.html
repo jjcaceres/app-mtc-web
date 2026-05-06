@@ -1,0 +1,142 @@
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/admin/dashboard">Dashboard</a></li>
+    <li class="breadcrumb-item"><a routerLink="/admin/centros-medicos/listado">Centros Médicos</a></li>
+    <li class="breadcrumb-item active">{{ id ? 'Editar' : 'Nuevo' }}</li>
+  </ol>
+</nav>
+
+<h4 class="border-bottom border-danger pb-2 mb-4">
+  <i class="bi bi-hospital me-2 text-danger"></i>
+  {{ id ? 'Editar Centro Médico' : 'Nuevo Centro Médico' }}
+</h4>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form [formGroup]="frmCentro" (ngSubmit)="guardar()">
+
+      <div class="row g-3">
+
+        <!-- N° Centro -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">N° Centro <span class="text-danger">*</span></label>
+          <input type="text" class="form-control"
+            [class.is-invalid]="submitted && fp['numCentro'].errors"
+            formControlName="numCentro" placeholder="Ej: 001-CM-LIM" />
+          @if (submitted && fp['numCentro'].errors) {
+            <div class="invalid-feedback">El N° de centro es requerido (máx. 11 caracteres).</div>
+          }
+        </div>
+
+        <!-- Nombre -->
+        <div class="col-md-8">
+          <label class="form-label fw-semibold">Nombre del Establecimiento <span class="text-danger">*</span></label>
+          <input type="text" class="form-control"
+            [class.is-invalid]="submitted && fp['nomCentro'].errors"
+            formControlName="nomCentro" placeholder="Nombre del centro médico" />
+          @if (submitted && fp['nomCentro'].errors) {
+            <div class="invalid-feedback">El nombre es requerido.</div>
+          }
+        </div>
+
+        <!-- Dirección -->
+        <div class="col-md-8">
+          <label class="form-label fw-semibold">Dirección</label>
+          <input type="text" class="form-control" formControlName="dirDomicilio" placeholder="Dirección del establecimiento" />
+        </div>
+
+        <!-- Teléfono -->
+        <div class="col-md-2">
+          <label class="form-label fw-semibold">Teléfono</label>
+          <input type="text" class="form-control" formControlName="telefono" placeholder="Ej: 01-234-5678" />
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Email</label>
+          <input type="email" class="form-control"
+            [class.is-invalid]="submitted && fp['email'].errors"
+            formControlName="email" placeholder="correo@ejemplo.com" />
+          @if (submitted && fp['email'].errors) {
+            <div class="invalid-feedback">Formato de email inválido.</div>
+          }
+        </div>
+
+        <!-- Departamento -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Departamento <span class="text-danger">*</span></label>
+          <select class="form-select"
+            [class.is-invalid]="submitted && fp['depCod'].errors"
+            formControlName="depCod" (change)="onDepartamentoChange()">
+            <option value="">-- Seleccione --</option>
+            @for (dep of departamentos; track dep.depCod) {
+              <option [value]="dep.depCod">{{ dep.nombre }}</option>
+            }
+          </select>
+          @if (submitted && fp['depCod'].errors) {
+            <div class="invalid-feedback">Seleccione un departamento.</div>
+          }
+        </div>
+
+        <!-- Provincia -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Provincia <span class="text-danger">*</span></label>
+          <select class="form-select"
+            [class.is-invalid]="submitted && fp['provCod'].errors"
+            formControlName="provCod" (change)="onProvinciaChange()" [attr.disabled]="!fp['depCod'].value || null">
+            <option value="">-- Seleccione --</option>
+            @for (prov of provincias; track prov.provCod) {
+              <option [value]="prov.provCod">{{ prov.nombre }}</option>
+            }
+          </select>
+          @if (submitted && fp['provCod'].errors) {
+            <div class="invalid-feedback">Seleccione una provincia.</div>
+          }
+        </div>
+
+        <!-- Distrito -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Distrito <span class="text-danger">*</span></label>
+          <select class="form-select"
+            [class.is-invalid]="submitted && fp['distCod'].errors"
+            formControlName="distCod" [attr.disabled]="!fp['provCod'].value || null">
+            <option value="">-- Seleccione --</option>
+            @for (dist of distritos; track dist.distCod) {
+              <option [value]="dist.distCod">{{ dist.nombre }}</option>
+            }
+          </select>
+          @if (submitted && fp['distCod'].errors) {
+            <div class="invalid-feedback">Seleccione un distrito.</div>
+          }
+        </div>
+
+        <!-- Estado -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Estado <span class="text-danger">*</span></label>
+          <select class="form-select"
+            [class.is-invalid]="submitted && fp['estCod'].errors"
+            formControlName="estCod">
+            <option value="">-- Seleccione --</option>
+            @for (est of estados; track est.estCod) {
+              <option [value]="est.estCod">{{ est.descripcion }}</option>
+            }
+          </select>
+          @if (submitted && fp['estCod'].errors) {
+            <div class="invalid-feedback">Seleccione un estado.</div>
+          }
+        </div>
+
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-danger">
+          <i class="bi bi-save me-1"></i>{{ id ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">
+          <i class="bi bi-x-circle me-1"></i>Cancelar
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

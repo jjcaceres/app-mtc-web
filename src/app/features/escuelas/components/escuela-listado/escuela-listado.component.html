@@ -1,0 +1,81 @@
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/admin/dashboard">Dashboard</a></li>
+    <li class="breadcrumb-item active">Escuelas de Conductores</li>
+  </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="border-bottom border-danger pb-2 mb-0">
+    <i class="bi bi-building me-2 text-danger"></i>Escuelas de Conductores
+  </h4>
+  <button class="btn btn-danger btn-nuevo-mtc" (click)="nuevo()">
+    <i class="bi bi-plus-circle me-1"></i>Nuevo
+  </button>
+</div>
+
+@if (escuelas.length > 0) {
+  <p class="text-muted small">Total: <strong>{{ escuelas.length }}</strong> registros</p>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-sm table-mtc">
+      <thead class="table-danger">
+        <tr>
+          <th>#</th>
+          <th>N° Centro</th>
+          <th>Nombre</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+          <th>Departamento</th>
+          <th>Provincia</th>
+          <th>Distrito</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of escuelasItems; track item.escId) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ item.numCentro }}</td>
+            <td>{{ item.nomCentro }}</td>
+            <td>{{ item.dirDomicilio }}</td>
+            <td>{{ item.telefono }}</td>
+            <td>{{ item.depNombre }}</td>
+            <td>{{ item.provNombre }}</td>
+            <td>{{ item.distNombre }}</td>
+            <td>
+              <span class="badge"
+                [class.bg-success]="item.estCod === '01'"
+                [class.bg-secondary]="item.estCod !== '01'">
+                {{ item.estDescripcion | estado }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-warning me-1" (click)="modificar(item)" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="eliminar(item)" title="Eliminar">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <pagination
+    [totalItems]="escuelas.length"
+    [itemsPerPage]="itemsPerPage"
+    (pageChanged)="pageChanged($event)"
+    [boundaryLinks]="true"
+    previousText="&lsaquo;"
+    nextText="&rsaquo;"
+    firstText="&laquo;"
+    lastText="&raquo;"
+  ></pagination>
+} @else {
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+    No hay escuelas registradas.
+  </div>
+}

@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 /* You can add global styles to this file, and also import other style files */
+@use 'sass:color';
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 $font-family:"Roboto", serif;
 body, html{
@@ -34,7 +35,7 @@ $texto-gris:#555;
     padding: .5rem;
     gap: .5rem 0;
   }
-  nav{
+  app-navbar nav{
     grid-area: menu;
     position: fixed;
     top: 0;
@@ -594,6 +595,44 @@ footer{
       width: 4rem;
     }
   }
+}
+
+// Tabla estilo MTC
+$rojo-mtc: #B71C1C;
+
+.table-mtc {
+  font-size: .78rem;
+
+  thead {
+    th {
+      background-color: $rojo-mtc !important;
+      color: #fff !important;
+      border-color: color.adjust($rojo-mtc, $lightness: -8%) !important;
+      font-weight: 600;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+  }
+
+  tbody td {
+    vertical-align: middle;
+  }
+
+  .btn-sm {
+    font-size: .7rem;
+    padding: .15rem .45rem;
+    line-height: 1.4;
+  }
+}
+
+// Botón Nuevo compacto en cabecera de listados
+.btn-nuevo-mtc {
+  font-size: .8rem;
+  padding: .35rem .9rem;
+  border-radius: 20px;
 }
 
 .dropdowDesing{

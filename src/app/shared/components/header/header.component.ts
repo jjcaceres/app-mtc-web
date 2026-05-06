@@ -8,8 +8,11 @@ import { MenuService } from '../../services/menu.service';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
+  username = sessionStorage.getItem('username') ?? 'Usuario';
+  inicial = this.username.charAt(0).toUpperCase();
+
   constructor(private menuService: MenuService) { }
-  
+
   isShoMenu() {
     this.menuService.toggleMenu();
   }
